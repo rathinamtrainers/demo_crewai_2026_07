@@ -1,0 +1,24 @@
+# tasks.yaml — declarative task configuration.
+# Loaded by the @CrewBase class in crewai_demo.py. `agent:` names the method on
+# the crew that provides the agent; `context:` chains one task's output into the
+# next. {topic} is filled from kickoff() inputs.
+
+research_task:
+  description: >
+    Research the topic '{topic}'. Use the kb_search tool for any core CrewAI
+    terms. Produce 3-5 tight factual notes.
+  expected_output: >
+    A short bulleted list of 3-5 factual notes about {topic}.
+  agent: researcher
+
+write_task:
+  description: >
+    Using ONLY the research notes provided as context, write a brief about
+    '{topic}'. Keep the summary to 2-3 sentences.
+  expected_output: >
+    A structured research brief with a topic, summary, key_points list, and an
+    approximate word_count.
+  agent: writer
+  context:
+    - research_task
+  output_file: output/brief_yaml.md

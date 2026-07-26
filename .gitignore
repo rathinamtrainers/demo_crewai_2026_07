@@ -1,0 +1,18 @@
+# Local virtualenv (machine-specific, large)
+.venv/
+
+# Local environment config (secrets / machine-specific). Track .env.example only.
+.env
+
+# Generated run artifacts
+output/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Deck build intermediates (the .pptx / .txt / .md deliverables are tracked)
+slides/*.build.md
+slides/*.pandoc.md
+slides/*.marp.md
+slides/assets/
